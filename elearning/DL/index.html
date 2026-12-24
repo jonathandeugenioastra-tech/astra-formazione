@@ -1,9 +1,26 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Formazione del datore di lavoro · ASTRA e-learning</title><meta name="robots" content="noindex">
-<meta name="author" content="dr. Jonathan D'Eugenio"><meta name="theme-color" content="#0B2A33"><link rel="icon" href="data:,">
-
-<link rel="stylesheet" href="player/player.css?v=202612230100"></head>
-<body><noscript>Per seguire il corso è necessario abilitare JavaScript.</noscript>
-<script src="dati/icone.js?v=202611151749"></script><script src="dati/iso7010.js?v=202611151749"></script><script src="dati/foto.js?v=202612230100"></script><script src="dati/corso.js?v=202612230100"></script><script src="dati/audio.js?v=202612230100"></script><script src="dati/video.js?v=202612172000"></script><script src="player/player.js?v=202612230100"></script>
-</body></html>
+<html lang="it"><head><meta charset="utf-8"><title>Astra Academy si è trasferita</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://astra-academy.github.io/elearning/DL/">
+<script>
+/* Astra Academy si è trasferita. Porta il visitatore alla stessa pagina del nuovo indirizzo, con avanzamenti dei corsi e carrello.
+   Ritira da questo indirizzo, condiviso con altri siti, solo ciò che è di Academy: copie offline e chiave GitHub ricordata. © 2026 dr. Jonathan D'Eugenio */
+(function () {
+  var N = 'https://astra-academy.github.io/', B = '/astra-formazione/', L = location, fatto = false, d = {}, n = 0;
+  var dest = (L.pathname.indexOf(B) === 0 ? L.pathname.slice(B.length) : '') + L.search + L.hash;
+  try {
+    ['astra-gh-tok', 'astra-autore-token'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^astra-(el|lb|ap)-|^astra-(carrello-v1|autore-bozza)$/.test(k)) { d[k] = localStorage.getItem(k); n++; } }
+  } catch (e) { }
+  function vai() {
+    if (fatto) return; fatto = true;
+    var h = n ? encodeURIComponent(JSON.stringify({ v: dest, d: d })) : '';
+    if (h.length > 1500000) { delete d['astra-autore-bozza']; h = encodeURIComponent(JSON.stringify({ v: dest, d: d })); }
+    L.replace(n ? N + 'trasloco.html#' + h : N + dest);
+  }
+  setTimeout(vai, 1500);
+  var p = [];
+  try { if (window.caches) p.push(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x.indexOf('astra-v') === 0; }).map(function (x) { return caches.delete(x); })); })); } catch (e) { }
+  try { if (navigator.serviceWorker) p.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.filter(function (x) { return new URL(x.scope).pathname === B; }).map(function (x) { return x.unregister(); })); })); } catch (e) { }
+  Promise.all(p).then(vai, vai);
+})();
+</script><noscript><meta http-equiv="refresh" content="0; url=https://astra-academy.github.io/elearning/DL/"></noscript></head>
+<body style="font-family:sans-serif;padding:24px"><p>Astra Academy si è trasferita: <a href="https://astra-academy.github.io/elearning/DL/">apri la pagina al nuovo indirizzo</a>.</p></body></html>

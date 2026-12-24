@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /gestione/
-
-Sitemap: https://jonathandeugenioastra-tech.github.io/astra-formazione/sitemap.xml
